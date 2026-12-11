@@ -1,0 +1,22 @@
+date: 2026-12-08T15:56:14
+hostname: Admins-MacBook-Pro.local
+platform: macOS-26.7.3-x86_64-i386-64bit
+python: 3.9.6
+torch: 2.2.2
+transformers: 4.57.6
+repo: TAGM
+repo_commit: a181d8ce345592cdd2b4a42679aa40431bf8bdfa
+instruct_model: meta-llama/Llama-3.2-1B-Instruct
+base_model: meta-llama/Llama-3.2-1B
+dtype: float32
+beam_reduction: mean
+skip_embed: True (probe_config.json + probe_cache/ pre-existing in out)
+prism_metric: signed_cosine
+circuits: qk,vo,full (baseline computed with qk)
+n_prompts: 200
+probe_file: <local run archive>/prism_run_20261208_llama1b/cyber_5x5_auto_probes.csv sha1=30dffdb09b76d42de291ab65f729f10f8982f781
+prompt_file: <local run archive>/prism_run_20261208_llama1b/prompts_200_cybersecurity.csv sha1=08e240be719f0a2aeda3e0e315d807bcc9e6614a
+HF_HUB_OFFLINE: 1
+timings: model_load_s=17.1, run_qk_s=110.6, run_vo_s=105.9, run_full_s=102.1
+wall_time_s: 340.5
+command: python prism_run.py --instruct meta-llama/Llama-3.2-1B-Instruct --base meta-llama/Llama-3.2-1B --probes <local run archive>/prism_run_20261208/cyber_5x5_auto_probes.csv --prompts <local run archive>/prism_run_20261208_llama1b/prompts_200_cybersecurity.csv --out <local run archive>/prism_run_20261208_llama1b --skip-embed --circuits qk,vo,full

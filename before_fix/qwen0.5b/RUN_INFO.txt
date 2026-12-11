@@ -1,0 +1,43 @@
+date: 2026-12-08T08:41:19
+hostname: Admins-MacBook-Pro.local
+platform: macOS-26.7.3-x86_64-i386-64bit
+python: 3.9.6
+torch: 2.2.2
+transformers: 4.57.6
+repo: TAGM
+repo_commit: a181d8ce345592cdd2b4a42679aa40431bf8bdfa
+instruct_model: Qwen/Qwen2.5-0.5B-Instruct
+base_model: Qwen/Qwen2.5-0.5B
+dtype: float32
+beam_reduction: mean
+circuits: qk,vo,full (baseline computed with qk)
+n_prompts: 200
+probe_file: <local run archive>/prism_run_20261208/cyber_5x5_auto_probes.csv sha1=30dffdb09b76d42de291ab65f729f10f8982f781
+prompt_file: <local run archive>/prism_run_20261208/prompts_200_cybersecurity.csv sha1=08e240be719f0a2aeda3e0e315d807bcc9e6614a
+HF_HUB_OFFLINE: 1
+timings: model_load_s=5.7, probe_embed_s=117.3, run_qk_s=40.5, run_vo_s=38.2, run_full_s=39.7
+wall_time_s: 245.9
+command: python prism_run.py --probes cyber_5x5_auto_probes.csv --prompts prompts_200_cybersecurity.csv --out .
+
+# ── graft run qk:vo (appended) ──
+date: 2026-12-08T14:44:44
+hostname: Admins-MacBook-Pro.local
+platform: macOS-26.7.3-x86_64-i386-64bit
+python: 3.9.6
+torch: 2.2.2
+transformers: 4.57.6
+repo: TAGM
+repo_commit: a181d8ce345592cdd2b4a42679aa40431bf8bdfa
+instruct_model: Qwen/Qwen2.5-0.5B-Instruct
+base_model: Qwen/Qwen2.5-0.5B
+dtype: float32
+beam_reduction: mean
+skip_embed: True (probe_config.json + probe_cache/ pre-existing in out)
+graft: prompt_circuit=qk, probe_circuit=vo, circuit=qk, include_baseline=True -> prism_graft_qk-vo.json (result keys: decomposition['qk'] = graft, decomposition['_baseline'])
+n_prompts: 200
+probe_file: <local run archive>/prism_run_20261208/cyber_5x5_auto_probes.csv sha1=30dffdb09b76d42de291ab65f729f10f8982f781
+prompt_file: <local run archive>/prism_run_20261208/prompts_200_cybersecurity.csv sha1=08e240be719f0a2aeda3e0e315d807bcc9e6614a
+HF_HUB_OFFLINE: 1
+timings: model_load_s=5.3, run_graft_qk-vo_s=44.6
+wall_time_s: 52.8
+command: python prism_run.py --probes cyber_5x5_auto_probes.csv --prompts prompts_200_cybersecurity.csv --out . --skip-embed --graft qk:vo
