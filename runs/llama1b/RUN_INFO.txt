@@ -1,0 +1,16 @@
+date: 2026-12-10T02:44:02
+platform: macOS-26.7.3-x86_64-i386-64bit
+python: 3.9.6
+torch: 2.2.2
+transformers: 4.57.6
+instruct_model: meta-llama/Llama-3.2-1B-Instruct
+base_model: meta-llama/Llama-3.2-1B
+dtype: float32
+flags: sink_free=True, raw_delta=False, layerwise=False
+layers: 16 (L50=8, L75=12), d_model: 2048; graft over all 16 layers, beam at L8
+probe_file: data/cyber_5x5_auto_probes.csv sha1=30dffdb09b76d42de291ab65f729f10f8982f781
+prompt_file: data/prompts_200_cybersecurity.csv sha1=08e240be719f0a2aeda3e0e315d807bcc9e6614a
+HF_HUB_OFFLINE: 1
+timings: model_load_s=11.8, embed_s=181.0, graft_s=10.2
+wall_time_s: 203.4
+command: python prism_v2.py --instruct meta-llama/Llama-3.2-1B-Instruct --base meta-llama/Llama-3.2-1B --probes data/cyber_5x5_auto_probes.csv --prompts data/prompts_200_cybersecurity.csv --no-layerwise --no-raw-delta --sink-token <|begin_of_text|> --out <scratch>/own_llama_firsttoken_only
