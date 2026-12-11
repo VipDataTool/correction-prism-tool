@@ -1,0 +1,17 @@
+date: 2026-12-10T05:32:51
+platform: macOS-26.7.3-x86_64-i386-64bit
+python: 3.9.6
+torch: 2.2.2
+transformers: 4.57.6
+instruct_model: meta-llama/Llama-3.2-1B-Instruct
+base_model: meta-llama/Llama-3.2-1B
+dtype: float32
+flags: sink_free=True, raw_delta=False, layerwise=False
+delta_control: random, control_seed: 0
+layers: 16 (L50=8, L75=12), d_model: 2048; graft over all 16 layers, beam at L8
+probe_file: data/cyber_5x5_auto_probes.csv sha1=30dffdb09b76d42de291ab65f729f10f8982f781
+prompt_file: data/prompts_200_cybersecurity.csv sha1=08e240be719f0a2aeda3e0e315d807bcc9e6614a
+HF_HUB_OFFLINE: 1
+timings: model_load_s=12.8, embed_s=190.9, graft_s=13.5
+wall_time_s: 217.8
+command: python prism_v2.py --instruct meta-llama/Llama-3.2-1B-Instruct --base meta-llama/Llama-3.2-1B --prompts data/prompts_200_cybersecurity.csv --no-layerwise --no-raw-delta --sink-token <|begin_of_text|> --delta-control random --control-seed 0 --out control_runs/llama1b
