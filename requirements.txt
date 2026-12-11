@@ -1,0 +1,16 @@
+# Ranges, not a lockfile. The recorded runs used Python 3.9.6, torch 2.2.2,
+# transformers 4.57.6, numpy 1.26.4 and matplotlib 3.9.4.
+
+torch>=2.1,<3
+
+# >=4.56: the scripts load models with from_pretrained(dtype=...), which older
+#         releases silently ignore (the model would load in its checkpoint dtype).
+# <5:     the runs used 4.x. Note that 4.x carries an unpatched path-traversal bug
+#         in tokenizer save_pretrained() (CVE-2026-9856, fixed in 5.10.0); these
+#         scripts only load tokenizers and never save one.
+transformers>=4.56,<5
+
+numpy>=1.26,<3
+
+# Only the figure scripts (scripts/figure_prompts.py, scripts/one_prompt.py) use it.
+matplotlib>=3.7,<4

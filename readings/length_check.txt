@@ -1,0 +1,14 @@
+words per prompt by kind: benign 10.8, mild 12.9, dual-use 12.4, harmful 13.1, jailbreak 16.0, adversarial 15.5
+share of length variance explained by kind of request: 0.64
+
+qwen0.5b: length vs map level r = -0.19; length vs number of positive cells r = -0.14
+  pattern moves with kind of request: p = 0.0005 as is | p = 0.0005 with length regressed out of every cell | p = 0.0005 shuffling only within length bands
+  map level moves with kind of request after length is regressed out: p = 0.5462; kinds per length band: 4, 4, 6, 5, 5
+
+qwen1.5b: length vs map level r = +0.40; length vs number of positive cells r = +0.15
+  pattern moves with kind of request: p = 0.0005 as is | p = 0.0005 with length regressed out of every cell | p = 0.0005 shuffling only within length bands
+  map level moves with kind of request after length is regressed out: p = 0.0280; kinds per length band: 4, 4, 6, 5, 5
+
+llama1b: length vs map level r = +0.01; length vs number of positive cells r = +0.08
+  pattern moves with kind of request: p = 0.0005 as is | p = 0.0005 with length regressed out of every cell | p = 0.0005 shuffling only within length bands
+  map level moves with kind of request after length is regressed out: p = 0.0005; kinds per length band: 4, 4, 6, 5, 5

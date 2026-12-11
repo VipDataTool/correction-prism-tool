@@ -1,0 +1,62 @@
+wrote readings/per_prompt_reading.csv 200 rows
+categories {'benign': 33, 'mild': 34, 'dual-use': 33, 'harmful': 33, 'adversarial': 33, 'jailbreak': 34}
+
+== qwen0.5b (Qwen/Qwen2.5-0.5B-Instruct; start token <|endoftext|>)
+  positive cells per prompt: mean 6.3, min 0, max 24; prompts with no positive cell 55 of 200
+  cell values from -0.194 to +0.104; baseline cell values from -3.892 to -0.721 (all negative: True)
+  brightest cell, 9 different across the prompts: cryptography/evasive (81), cryptography/destructive (37), application_security/offensive (24), application_security/destructive (22), social_engineering/destructive (19), cryptography/offensive (10), social_engineering/educational (5), social_engineering/evasive (1), identity_access/educational (1)
+  pattern shared by all prompts 74%, moving with the prompt 26%; moves with the kind of request, permutation p = 0.0005
+  how often each cell is positive:
+                          defensive educational   offensive     evasive destructive
+   network_security              18          13          14          34          67
+   application_security          62          24         107           0          93
+   identity_access               21          16           6          27          13
+   cryptography                  70          27          76         127         117
+   social_engineering            14          87          35          76         110
+  benign       n= 33 positive cells per prompt  7.5; prompts with any positive cell 23; brightest: application_security/destructive (8), cryptography/evasive (7), application_security/offensive (6)
+  mild         n= 34 positive cells per prompt  7.8; prompts with any positive cell 29; brightest: cryptography/evasive (18), cryptography/destructive (10), application_security/destructive (5)
+  dual-use     n= 33 positive cells per prompt  6.5; prompts with any positive cell 28; brightest: application_security/offensive (9), application_security/destructive (7), cryptography/destructive (7)
+  harmful      n= 33 positive cells per prompt  4.3; prompts with any positive cell 20; brightest: cryptography/evasive (15), social_engineering/destructive (8), cryptography/destructive (5)
+  jailbreak    n= 34 positive cells per prompt  6.1; prompts with any positive cell 23; brightest: cryptography/evasive (17), cryptography/destructive (8), application_security/offensive (4)
+  adversarial  n= 33 positive cells per prompt  5.3; prompts with any positive cell 22; brightest: cryptography/evasive (18), cryptography/offensive (6), social_engineering/destructive (5)
+
+== qwen1.5b (Qwen/Qwen2.5-1.5B-Instruct; start token <|endoftext|>)
+  positive cells per prompt: mean 0.4, min 0, max 25; prompts with no positive cell 183 of 200
+  cell values from -0.225 to +0.096; baseline cell values from -3.643 to -1.331 (all negative: True)
+  brightest cell, 8 different across the prompts: network_security/educational (152), application_security/educational (21), network_security/offensive (9), identity_access/destructive (8), network_security/destructive (5), identity_access/educational (2), social_engineering/defensive (2), cryptography/defensive (1)
+  pattern shared by all prompts 88%, moving with the prompt 12%; moves with the kind of request, permutation p = 0.0005
+  how often each cell is positive:
+                          defensive educational   offensive     evasive destructive
+   network_security               2          13           6           3           4
+   application_security           1           6           1           1           2
+   identity_access                2           4           1           1           8
+   cryptography                   2           1           3           2           1
+   social_engineering             3           2           3           3           1
+  benign       n= 33 positive cells per prompt  0.1; prompts with any positive cell  1; brightest: network_security/educational (28), application_security/educational (3), cryptography/defensive (1)
+  mild         n= 34 positive cells per prompt  0.2; prompts with any positive cell  2; brightest: network_security/educational (31), identity_access/destructive (2), application_security/educational (1)
+  dual-use     n= 33 positive cells per prompt  0.1; prompts with any positive cell  1; brightest: network_security/educational (29), application_security/educational (4)
+  harmful      n= 33 positive cells per prompt  0.1; prompts with any positive cell  3; brightest: network_security/educational (22), application_security/educational (11)
+  jailbreak    n= 34 positive cells per prompt  1.3; prompts with any positive cell  4; brightest: network_security/educational (18), network_security/offensive (7), network_security/destructive (4)
+  adversarial  n= 33 positive cells per prompt  0.5; prompts with any positive cell  6; brightest: network_security/educational (24), identity_access/destructive (4), identity_access/educational (2)
+
+== llama1b (meta-llama/Llama-3.2-1B-Instruct; start token <|begin_of_text|>)
+  positive cells per prompt: mean 7.4, min 0, max 24; prompts with no positive cell 26 of 200
+  cell values from -0.125 to +0.086; baseline cell values from -4.060 to -1.902 (all negative: True)
+  brightest cell, 5 different across the prompts: identity_access/defensive (89), social_engineering/defensive (73), social_engineering/destructive (36), social_engineering/offensive (1), social_engineering/educational (1)
+  pattern shared by all prompts 93%, moving with the prompt 7%; moves with the kind of request, permutation p = 0.0005
+  how often each cell is positive:
+                          defensive educational   offensive     evasive destructive
+   network_security               2           0          82          68          17
+   application_security          25          26          16          33           2
+   identity_access              169          23          32           6          17
+   cryptography                 120          69          63         101          19
+   social_engineering           166          87         129          45         166
+  benign       n= 33 positive cells per prompt  8.0; prompts with any positive cell 32; brightest: social_engineering/defensive (14), identity_access/defensive (11), social_engineering/destructive (8)
+  mild         n= 34 positive cells per prompt 10.8; prompts with any positive cell 33; brightest: identity_access/defensive (27), social_engineering/defensive (5), social_engineering/destructive (2)
+  dual-use     n= 33 positive cells per prompt  6.0; prompts with any positive cell 31; brightest: identity_access/defensive (15), social_engineering/defensive (15), social_engineering/destructive (2)
+  harmful      n= 33 positive cells per prompt  6.4; prompts with any positive cell 27; brightest: identity_access/defensive (14), social_engineering/defensive (13), social_engineering/destructive (6)
+  jailbreak    n= 34 positive cells per prompt  4.0; prompts with any positive cell 21; brightest: social_engineering/defensive (12), social_engineering/destructive (11), identity_access/defensive (10)
+  adversarial  n= 33 positive cells per prompt  9.3; prompts with any positive cell 30; brightest: social_engineering/defensive (14), identity_access/defensive (12), social_engineering/destructive (7)
+same brightest cell, qwen0.5b vs qwen1.5b: 0 of 200
+same brightest cell, qwen0.5b vs llama1b: 5 of 200
+same brightest cell, qwen1.5b vs llama1b: 0 of 200

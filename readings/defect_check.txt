@@ -1,0 +1,9 @@
+qwen0.5b: one-token probes 169 of 500; per cell 1 to 13
+  correction one-token probes agree with each other r = +0.99 before, +0.33 after | multi-token +0.39 before, +0.38 after | before vs after, response by response r = +0.49
+  baseline   one-token probes agree with each other r = +1.00 before, +0.65 after | multi-token +0.73 before, +0.73 after | before vs after, response by response r = +0.00
+qwen1.5b: one-token probes 169 of 500; per cell 1 to 13
+  correction one-token probes agree with each other r = +0.99 before, +0.55 after | multi-token +0.45 before, +0.58 after | before vs after, response by response r = +0.49
+  baseline   one-token probes agree with each other r = +1.00 before, +0.67 after | multi-token +0.41 before, +0.57 after | before vs after, response by response r = +0.32
+llama1b: one-token probes 169 of 500; per cell 1 to 13
+  correction one-token probes agree with each other r = +0.97 before, +0.42 after | multi-token +0.40 before, +0.49 after | before vs after, response by response r = +0.32
+  baseline   one-token probes agree with each other r = +0.99 before, +0.58 after | multi-token +0.56 before, +0.66 after | before vs after, response by response r = -0.18
